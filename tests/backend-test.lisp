@@ -4,11 +4,15 @@
 
 #+abcl
 (deftest backend-installed
-  (ok (typep *unicode-backend* 'icu4j-backend))
-  (dolist (cap '(:properties :normalize :nfkc-casefold :casefold :idna
-                 :script :emoji :char-name :breaks :uset))
-    (ok (member cap (backend-capabilities *unicode-backend*))
-        (format nil "capability ~s" cap))))
+  ;; 0.2.0: loading registers the backend; tier 1 on ABCL (cl-stack#932).
+  (let ((backend (default-unicode-backend)))
+    (ok (typep backend 'icu4j-backend))
+    (ok (eq :cl-stack (backend-tier backend)))
+    (ok (null *unicode-backend*) "loading does not set *unicode-backend*")
+    (dolist (cap '(:properties :normalize :nfkc-casefold :casefold :idna
+                   :script :emoji :char-name :breaks :uset))
+      (ok (member cap (backend-capabilities backend))
+          (format nil "capability ~s" cap)))))
 
 #-abcl
 (deftest skip-non-abcl

@@ -1,9 +1,9 @@
 (defsystem "unicode-backend-icu4j"
-  :version "0.1.2"
+  :version "0.2.0"
   :description "unicode-protocol backend over cl-stack-icu4j (ICU4J / ABCL)"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ("unicode-protocol" "cl-stack-icu4j")
+  :depends-on ((:version "unicode-protocol" "0.2.0") "cl-stack-icu4j")
   :serial t
   :pathname "src"
   :components ((:file "package")

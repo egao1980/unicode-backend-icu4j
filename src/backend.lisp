@@ -12,6 +12,15 @@
   #-abcl
   '())
 
+(defmethod backend-tier ((backend icu4j-backend))
+  "Tier 1 on ABCL: ICU4J through the stack's own cl-stack-icu4j."
+  :cl-stack)
+
+(defmethod backend-available-p ((backend icu4j-backend))
+  "Only on ABCL."
+  #+abcl t
+  #-abcl nil)
+
 #-abcl
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (warn "unicode-backend-icu4j: designed for ABCL (ICU4J)."))
@@ -19,8 +28,11 @@
 (defun use-icu4j-backend (&optional (backend (or *icu4j-backend*
                                                  (setf *icu4j-backend*
                                                        (make-instance 'icu4j-backend)))))
+  "Set the ICU4J backend as *UNICODE-BACKEND* explicitly, whatever else is
+registered. Loading the system only registers it. Returns BACKEND."
   (use-unicode-backend backend)
   backend)
 
 #+abcl
-(use-icu4j-backend)
+(register-unicode-backend (or *icu4j-backend*
+                              (setf *icu4j-backend* (make-instance 'icu4j-backend))))
