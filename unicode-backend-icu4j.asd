@@ -19,7 +19,7 @@
   (:cl-repo (:provides ("unicode-backend-icu4j"))))
 
 (defsystem "unicode-backend-icu4j/tests"
-  :depends-on ("unicode-backend-icu4j" "rove")
+  :depends-on ("unicode-backend-icu4j" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
