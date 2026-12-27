@@ -54,3 +54,10 @@
   (ok (eq (script #\A) :latin))
   (ok (eq (script (code-char #x0410)) :cyrillic)) ; А
   (ok (member :latin (script-extensions #\A))))
+
+(deftest joining-type-values
+  ;; One code point of each value of DerivedJoiningType.txt, and the default (unicode-protocol#9)
+  (loop for (code-point value) in '((#xA872 :l) (#x0628 :d) (#x0627 :r) (#x0640 :c)
+                                    (#x064B :t) (#x200D :c) (#x200C :u) (#x0041 :u))
+        do (ok (eq value (joining-type code-point)) (format nil "U+~4,'0X" code-point))
+           (ok (eq value (int-property code-point :joining-type)))))
