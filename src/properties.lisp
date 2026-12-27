@@ -8,7 +8,11 @@
 
   (defmethod backend-int-property ((backend icu4j-backend) code-point property)
     (declare (ignore backend))
-    (icu:int-property code-point property))
+    (let ((value (icu:int-property code-point property)))
+      (if (eq property :joining-type)
+          ;; cl-stack-icu4j answers ICU's integer; the protocol wants the short alias
+          (intern (string-upcase (icu:property-value-name property value :short t)) :keyword)
+          value)))
 
   (defmethod backend-script-extensions ((backend icu4j-backend) code-point)
     (declare (ignore backend))

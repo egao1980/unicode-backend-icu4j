@@ -8,7 +8,7 @@
 (defmethod backend-capabilities ((backend icu4j-backend))
   #+abcl
   '(:properties :normalize :nfkc-casefold :casefold :idna :script :emoji
-    :char-name :breaks :uset)
+    :char-name :joining-type :breaks :uset)
   #-abcl
   '())
 
